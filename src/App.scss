@@ -289,6 +289,21 @@ em {
   border-bottom: 1px solid var(--line);
 }
 
+.project-group-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 42px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-group-heading > p:last-child {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .project-meta {
   display: flex;
   justify-content: space-between;
@@ -459,6 +474,13 @@ em {
   transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
+.project-links .store-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-right: 7px;
+}
+
 .project-links a:first-child {
   background: var(--ink);
   color: #fff;
@@ -481,6 +503,82 @@ em {
   background: #eef0eb;
   box-shadow: 0 18px 40px rgba(25, 31, 27, 0.07);
   transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.app-preview-carousel {
+  min-width: 0;
+}
+
+.project-image.app-preview-window {
+  background: #07152b;
+  touch-action: pan-y;
+}
+
+.app-preview-track {
+  display: flex;
+  height: 100%;
+  transition: transform 350ms ease;
+}
+
+.app-preview-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.app-preview-slide video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-preview-screenshots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3%;
+  padding: 2%;
+}
+
+.app-preview-screenshots img {
+  width: 28%;
+  height: 100%;
+  object-fit: contain;
+  transition: none;
+}
+
+.project-image.app-preview-window:hover img {
+  transform: none;
+}
+
+.app-screenshot-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.app-screenshot-dots button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.app-screenshot-dots button::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.app-screenshot-dots button[aria-current="true"]::after {
+  background: var(--accent);
 }
 
 .project-image:hover {
@@ -695,6 +793,15 @@ em {
     margin-top: 10px;
   }
 
+  .project-group-heading {
+    display: block;
+    padding-top: 30px;
+  }
+
+  .project-group-heading > p:last-child {
+    margin-top: 8px;
+  }
+
   .project {
     padding: 42px 0 52px;
   }
@@ -710,6 +817,8 @@ em {
   .project-image {
     width: 100%;
   }
+
+
 
   .project-live-preview iframe {
     height: 500px;
