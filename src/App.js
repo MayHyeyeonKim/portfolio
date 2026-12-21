@@ -1,8 +1,13 @@
-import React from "react";
+import React, { useRef, useState } from "react";
+import { Apple, Googleplay } from "@icons-pack/react-simple-icons";
 import "./App.scss";
 
 import bookdo from "./images/bookdo.png";
 import vibeverse from "./images/vibeverse_demo.gif";
+import mayMeetWelcome from "./images/may-we-meet-again/welcome.png";
+import mayMeetSky from "./images/may-we-meet-again/night-sky.png";
+import mayMeetMenu from "./images/may-we-meet-again/night-menu.png";
+import mayMeetPreview from "./images/may-we-meet-again/promo.mp4";
 
 const projects = [
   {
@@ -78,6 +83,21 @@ const projects = [
     linkLabel: "View live site",
     source: "https://github.com/YoungLeeHan/YoungleehanKorean",
   },
+  {
+    number: "06",
+    title: "May We Meet Again",
+    description:
+      "Independently designed and built a full-stack app where people can turn virtual pebbles into stars to remember someone they miss. I packaged the React app with Capacitor, built and tested it in Xcode and Android Studio, and published it on the App Store and Google Play.",
+    tags: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Cloudflare Pages", "Render", "Neon", "Capacitor"],
+    type: "Independent full-stack product · Production launch",
+    badge: "Live",
+    image: mayMeetPreview,
+    link: "https://maywemeetagain.pages.dev",
+    linkLabel: "Visit website",
+    appStore: "https://apps.apple.com/us/app/id6847880636",
+    googlePlay: "https://play.google.com/store/apps/details?id=com.maywemeetagain.app",
+    screenshots: [mayMeetWelcome, mayMeetSky, mayMeetMenu],
+  },
 ];
 
 function AwardMedal({ rank, tone }) {
@@ -117,6 +137,48 @@ function AwardMedal({ rank, tone }) {
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
+}
+
+function AppPreviewCarousel({ project }) {
+  const [page, setPage] = useState(0);
+  const touchStart = useRef(null);
+  const labels = ["Promo video", "App screenshots"];
+
+  return (
+    <div className="app-preview-carousel" role="region" aria-label="May We Meet Again previews">
+      <div
+        className="project-image app-preview-window"
+        onTouchStart={({ changedTouches: [touch] }) => {
+          touchStart.current = { x: touch.clientX, y: touch.clientY };
+        }}
+        onTouchEnd={({ changedTouches: [touch] }) => {
+          if (!touchStart.current) return;
+          const dx = touch.clientX - touchStart.current.x;
+          const dy = touch.clientY - touchStart.current.y;
+          touchStart.current = null;
+          if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) setPage(dx < 0 ? 1 : 0);
+        }}
+      >
+        <div className="app-preview-track" style={{ transform: `translateX(-${page * 100}%)` }}>
+          <div className="app-preview-slide" aria-hidden={page !== 0}>
+            <video src={project.image} autoPlay muted loop playsInline aria-label="May We Meet Again promotional video" />
+          </div>
+          <div className="app-preview-slide app-preview-screenshots" aria-hidden={page !== 1}>
+            {project.screenshots.map((src, index) => (
+              <img key={src} src={src} alt={["Welcome screen", "Night sky", "Your Night menu"][index]} />
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="app-screenshot-dots" role="group" aria-label="Choose preview">
+        {labels.map((label, index) => (
+          <button key={label} type="button" aria-label={label}
+            aria-current={page === index ? "true" : undefined}
+            onClick={() => setPage(index)} />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function App() {
@@ -180,10 +242,17 @@ function App() {
         <section className="work section-wrap" id="work">
           <div className="section-heading">
             <p className="eyebrow">SELECTED WORK</p>
-            <p className="section-note">Five selected builds across product, systems, and AI.</p>
+          <p className="section-note">Web focused full-stack engineering, product systems, and AI.</p>
           </div>
           <div className="project-list">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
+              <React.Fragment key={project.number}>
+              {index === 5 && (
+                <div className="project-group-heading">
+                  <p className="eyebrow">INDEPENDENT PRODUCT LAUNCH</p>
+                  <p>Product ownership from initial build through production release.</p>
+                </div>
+              )}
               <article className="project" key={project.number}>
                 <div className="project-meta">
                   <div className="project-index">
@@ -234,9 +303,21 @@ function App() {
                           Case study <Arrow />
                         </a>
                       )}
+                      {project.appStore && (
+                        <a href={project.appStore} target="_blank" rel="noreferrer" aria-label="Download May We Meet Again on the App Store">
+                          <Apple className="store-icon" aria-hidden="true" /> App Store <Arrow />
+                        </a>
+                      )}
+                      {project.googlePlay && (
+                        <a href={project.googlePlay} target="_blank" rel="noreferrer" aria-label="Get May We Meet Again on Google Play">
+                          <Googleplay className="store-icon" aria-hidden="true" /> Google Play <Arrow />
+                        </a>
+                      )}
                     </div>
                   </div>
-                  {project.livePreview ? (
+                  {project.screenshots ? (
+                    <AppPreviewCarousel project={project} />
+                  ) : project.livePreview ? (
                     <a className="project-image project-live-preview" href={project.link} target="_blank" rel="noreferrer">
                       <iframe src={project.previewUrl} title={`${project.title} live preview`} tabIndex="-1" />
                       <span className="preview-label">Live preview · auto scroll</span>
@@ -248,6 +329,7 @@ function App() {
                   )}
                 </div>
               </article>
+              </React.Fragment>
             ))}
           </div>
         </section>
